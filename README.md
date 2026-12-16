@@ -135,7 +135,7 @@ robot = Controller(
     ee_site_name="ee_site",
     arm_joint_names=["joint_0", "joint_1", ...],
     gripper_joint_names=["left_carriage_joint"],
-    ik_scale=1.0,
+    ik_scale=0.5,
     ik_damping=0.03,
 )
 
@@ -153,7 +153,7 @@ robot.close_gripper()
 
 ### Controller Parameters
 
-- `ik_scale`: Scaling factor for IK velocity (default: 1.0)
+- `ik_scale`: Scaling factor for IK velocity (default: 0.5)
 - `ik_damping`: Damping factor for singularity avoidance (default: 0.03)
 - `position_only`: When True, only controls position, orientation remains free
 

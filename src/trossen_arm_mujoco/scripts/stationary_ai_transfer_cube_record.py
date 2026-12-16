@@ -58,8 +58,11 @@ import h5py
 import mujoco
 import mujoco.viewer
 import numpy as np
-from trossen_arm_mujoco.scripts.stationary_ai_pick_place import DEFAULT_EVENTS_DT, StationaryAIPickPlace
 
+from trossen_arm_mujoco.scripts.stationary_ai_pick_place import (
+    DEFAULT_EVENTS_DT,
+    StationaryAIPickPlace,
+)
 from trossen_arm_mujoco.transfer_cube_env import (
     IMAGE_HEIGHT,
     IMAGE_WIDTH,
@@ -113,7 +116,11 @@ class ScriptedPolicy:
                 offsets[0] = 0.0
                 trajectory = getattr(self.task, name)
                 noisy = [
-                    (pos + [np.interp(step, keyframe_steps, offsets[:, k]) for k in range(3)], ori, step)
+                    (
+                        pos + [np.interp(step, keyframe_steps, offsets[:, k]) for k in range(3)],
+                        ori,
+                        step,
+                    )
                     for pos, ori, step in trajectory
                 ]
                 setattr(self.task, name, noisy)
@@ -179,14 +186,32 @@ def record_episode(
 
 def main():
     parser = argparse.ArgumentParser(description="Record scripted transfer cube demonstrations.")
-    parser.add_argument("--root_dir", type=str, default=ROOT_DIR, help="Root directory for saving data.")
-    parser.add_argument("--data_dir", type=str, default=DEFAULT_DATA_DIR, help="Dataset directory name.")
-    parser.add_argument("--num_episodes", type=int, default=50, help="Number of successful episodes to save.")
-    parser.add_argument("--episode_len", type=int, default=DEFAULT_EPISODE_LEN, help="Steps per episode.")
-    parser.add_argument("--seed", type=int, default=0, help="Random seed for cube positions and noise.")
-    parser.add_argument("--inject_noise", action="store_true", help="Add a smooth random offset to the scripted path.")
-    parser.add_argument("--onscreen_render", action="store_true", help="Show the simulation in the viewer.")
-    parser.add_argument("--cam_names", type=str, nargs="+", default=None, help="Cameras to record.")
+    parser.add_argument(
+        "--root_dir", type=str, default=ROOT_DIR, help="Root directory for saving data."
+    )
+    parser.add_argument(
+        "--data_dir", type=str, default=DEFAULT_DATA_DIR, help="Dataset directory name."
+    )
+    parser.add_argument(
+        "--num_episodes", type=int, default=50, help="Number of successful episodes to save."
+    )
+    parser.add_argument(
+        "--episode_len", type=int, default=DEFAULT_EPISODE_LEN, help="Steps per episode."
+    )
+    parser.add_argument(
+        "--seed", type=int, default=0, help="Random seed for cube positions and noise."
+    )
+    parser.add_argument(
+        "--inject_noise",
+        action="store_true",
+        help="Add a smooth random offset to the scripted path.",
+    )
+    parser.add_argument(
+        "--onscreen_render", action="store_true", help="Show the simulation in the viewer."
+    )
+    parser.add_argument(
+        "--cam_names", type=str, nargs="+", default=None, help="Cameras to record."
+    )
     args = parser.parse_args()
 
     data_dir = os.path.join(args.root_dir, args.data_dir)
@@ -207,7 +232,9 @@ def main():
         path = os.path.join(data_dir, f"episode_{saved}.hdf5")
 
         if os.path.exists(path):
-            raise FileExistsError(f"{path} already exists. Use a new --data_dir to record a new dataset.")
+            raise FileExistsError(
+                f"{path} already exists. Use a new --data_dir to record a new dataset."
+            )
 
         success = record_episode(env, policy, args.episode_len, path, viewer)
         runs += 1
