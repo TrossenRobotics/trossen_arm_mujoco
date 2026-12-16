@@ -36,7 +36,7 @@ check-filenames = true
 check-hidden = true
 interactive = 0
 quiet = 34
-skip="./build/*,./.venv/*,./.git*,*.toml"
+skip="./build/*,./.venv/*,./.git*,*.toml,uv.lock,./.mypy_cache/*,./.ruff_cache/*"
 
 [tool.isort]
 profile = "black"
