@@ -91,7 +91,6 @@
   <contact>
     <exclude body1="base_link" body2="link_1"/>
     <exclude body1="link_3" body2="link_5"/>
-    <exclude body1="link_4" body2="link_6"/>
   </contact>
 
   <actuator>
