@@ -151,7 +151,6 @@
   <contact>
     <exclude body1="base_link" body2="link_1"/>
     <exclude body1="link_4" body2="link_6"/>
-    <exclude body1="camera_mount" body2="wrist_camera_center"/>
     <exclude body1="carriage_right" body2="carriage_left"/>
   </contact>
 
