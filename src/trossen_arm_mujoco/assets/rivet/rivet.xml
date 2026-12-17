@@ -110,18 +110,10 @@
 
   <!-- TODO(abhismirai42): update mesh collision -->
   <contact>
-    <exclude body1="base_link" body2="b_pivot_link"/>
-    <exclude body1="base_link" body2="fr_pivot_link"/>
-    <exclude body1="base_link" body2="fl_pivot_link"/>
-    <exclude body1="b_pivot_link" body2="b_drive_link"/>
-    <exclude body1="fr_pivot_link" body2="fr_drive_link"/>
-    <exclude body1="fl_pivot_link" body2="fl_drive_link"/>
     <exclude body1="base_link" body2="b_drive_link"/>
     <exclude body1="base_link" body2="fr_drive_link"/>
     <exclude body1="base_link" body2="fl_drive_link"/>
 
-    <exclude body1="lift_link" body2="follower_right_link_1"/>
-    <exclude body1="lift_link" body2="follower_left_link_1"/>
     <exclude body1="lift_link" body2="follower_right_link_2"/>
     <exclude body1="lift_link" body2="follower_left_link_2"/>
 
