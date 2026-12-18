@@ -40,7 +40,7 @@
 
       <body name="lift_link" pos="0.165 0.0 0.181" gravcomp="1">
         <!-- TODO(abhismirai42): verify the estimated armature on the lift -->
-        <joint name="lift" type="slide" pos="0 0 0" axis="0 0 1" range="0.0 0.858" armature="58.4" actuatorgravcomp="true"/>
+        <joint name="lift" type="slide" pos="0 0 0" axis="0 0 1" range="0.0 0.865" armature="58.4" actuatorgravcomp="true"/>
         <geom class="visual" mesh="lift_link" material="color_8"/>
         <geom class="collision" mesh="lift_link"/>
         <inertial pos="0.0543177 0 0.0192157" mass="2.69782"
@@ -125,7 +125,7 @@
 
   <actuator>
     <!-- TODO(abhismirai42): verify the estimated gains on the lift, pivot and drive motors -->
-    <position name="lift" joint="lift" kp="29400" kv="3670" ctrlrange="0.0 0.858" forcerange="-2845 2845"/>
+    <position name="lift" joint="lift" kp="29400" kv="3670" ctrlrange="0.0 0.865" forcerange="-2845 2845"/>
     <position name="b_pivot" joint="b_pivot" kp="40" kv="2" forcerange="-10 10"/>
     <position name="fr_pivot" joint="fr_pivot" kp="40" kv="2" forcerange="-10 10"/>
     <position name="fl_pivot" joint="fl_pivot" kp="40" kv="2" forcerange="-10 10"/>
