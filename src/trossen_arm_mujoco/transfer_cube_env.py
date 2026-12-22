@@ -93,16 +93,25 @@ class TransferCubeEnv:
         # Mimic finger of each gripper
         self.mimic_finger_qpos_indices = [
             self.model.jnt_qposadr[mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, name)]
-            for name in ["follower_left_right_carriage_joint", "follower_right_right_carriage_joint"]
+            for name in [
+                "follower_left_right_carriage_joint",
+                "follower_right_right_carriage_joint",
+            ]
         ]
 
         # Cube and contact bodies for the reward
         self.cube_body_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, "cube")
         cube_joint_id = self.model.body_jntadr[self.cube_body_id]
         self.cube_qpos_addr = self.model.jnt_qposadr[cube_joint_id]
-        self.table_body_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, "tabletop_link")
-        self.left_finger_body_ids = self._body_ids("follower_left_carriage_left", "follower_left_carriage_right")
-        self.right_finger_body_ids = self._body_ids("follower_right_carriage_left", "follower_right_carriage_right")
+        self.table_body_id = mujoco.mj_name2id(
+            self.model, mujoco.mjtObj.mjOBJ_BODY, "tabletop_link"
+        )
+        self.left_finger_body_ids = self._body_ids(
+            "follower_left_carriage_left", "follower_left_carriage_right"
+        )
+        self.right_finger_body_ids = self._body_ids(
+            "follower_right_carriage_left", "follower_right_carriage_right"
+        )
 
     def _body_ids(self, *names: str) -> set[int]:
         return {mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, name) for name in names}

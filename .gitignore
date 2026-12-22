@@ -38,6 +38,9 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+# Formatter cache
+.ruff_cache/
+
 # MuJoCo's default log file
 MUJOCO_LOG.TXT
 

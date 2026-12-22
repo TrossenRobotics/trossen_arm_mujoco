@@ -56,8 +56,11 @@ import sys
 import mujoco
 import mujoco.viewer
 import numpy as np
-from trossen_arm_mujoco.scripts.stationary_ai_transfer_cube_record import DEFAULT_EPISODE_LEN, ScriptedPolicy
 
+from trossen_arm_mujoco.scripts.stationary_ai_transfer_cube_record import (
+    DEFAULT_EPISODE_LEN,
+    ScriptedPolicy,
+)
 from trossen_arm_mujoco.transfer_cube_env import MAX_REWARD, TransferCubeEnv
 
 SUBTASK_NAMES = ["Touch", "Lift", "Handover", "Place"]  # reached at reward 1, 2, 3, 4
@@ -73,11 +76,19 @@ def make_policy(name: str, env: TransferCubeEnv):
 def main():
     parser = argparse.ArgumentParser(description="Evaluate a policy on the transfer cube task.")
     parser.add_argument("--policy", type=str, default="scripted", help="Policy to evaluate.")
-    parser.add_argument("--num_trials", type=int, default=50, help="Number of evaluation episodes.")
-    parser.add_argument("--episode_len", type=int, default=DEFAULT_EPISODE_LEN, help="Steps per episode.")
+    parser.add_argument(
+        "--num_trials", type=int, default=50, help="Number of evaluation episodes."
+    )
+    parser.add_argument(
+        "--episode_len", type=int, default=DEFAULT_EPISODE_LEN, help="Steps per episode."
+    )
     parser.add_argument("--seed", type=int, default=1000, help="Random seed for cube positions.")
-    parser.add_argument("--onscreen_render", action="store_true", help="Show the simulation in the viewer.")
-    parser.add_argument("--cam_names", type=str, nargs="*", default=None, help="Cameras the policy uses.")
+    parser.add_argument(
+        "--onscreen_render", action="store_true", help="Show the simulation in the viewer."
+    )
+    parser.add_argument(
+        "--cam_names", type=str, nargs="*", default=None, help="Cameras the policy uses."
+    )
     args = parser.parse_args()
 
     print(f"Evaluating '{args.policy}' policy on {args.num_trials} transfer cube episodes")
